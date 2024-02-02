@@ -173,7 +173,7 @@ Results:
     Zip: 84101
     Phone: 877.736.4080
 
-## Using XML:
+### Using XML:
 ```xml
 <OrderHeader>
     <createdBy>mark.tailor</createdBy>
