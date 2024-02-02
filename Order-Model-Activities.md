@@ -297,7 +297,7 @@
 ![image](https://github.com/Sandesh3003/foundation/assets/77960808/0c14017f-d011-4fb3-986b-112c3460f83e)
 ![image](https://github.com/Sandesh3003/foundation/assets/77960808/787f9920-166c-453f-b727-5b6f9912148b)
 
-### Activity 3
+## Activity 3
 
 
     Order Id: HWMDEMO1001
@@ -321,7 +321,7 @@
     Zip: 84101
     Phone: 877.736.4080
 
-### Activity 4
+## Activity 4
 
     Order Id: HWMDEMO1001
     Order Status: Completed
