@@ -46,6 +46,14 @@
     <webSiteId>WebStore</webSiteId>
 </OrderHeader>
 
+<OrderStatus> 
+    <orderId>HWMDEMO1001</orderId>
+    <orderStatusId>HWMDEMO1001S0</orderStatusId>
+    <statusId>ORDER_CREATED</statusId>
+    <statusDateTime>2024-02-04 00:00:00.0000<statusDateTime>
+    <statusUserLogin>mark.tailor</statusUserLogin>
+</OrderStatus>
+
 <OrderItem>
     <changeByUserLoginId>mark.tailor</changeByUserLoginId>
     <isModifiedPrice>N</isModifiedPrice>
@@ -79,6 +87,12 @@
     <unitListPrice>0.000</unitListPrice>
     <unitPrice>30.000</unitPrice>
 </OrderItem>
+
+<OrderRole>
+    <orderId>HWMDEMO1001</orderId>
+    <partyId>10000</partyId>
+    <roleTypeId>PLACING_CUSTOMER</roleTypeId>
+</OrderRole>
 
 <OrderRole>
     <orderId>HWMDEMO1001</orderId>
@@ -174,6 +188,8 @@
     Phone: 877.736.4080
 
 ### Using XML:
+
+Order Creation:
 ```xml
 <OrderHeader>
     <createdBy>mark.tailor</createdBy>
@@ -193,6 +209,14 @@
     <visitId>11125</visitId>
     <webSiteId>WebStore</webSiteId>
 </OrderHeader>
+
+<OrderStatus> 
+    <orderId>HWMDEMO1000</orderId>
+    <orderStatusId>HWMDEMO1000S0</orderStatusId>
+    <statusId>ORDER_CREATED</statusId>
+    <statusDateTime>2024-02-01 15:32:29.564<statusDateTime>
+    <statusUserLogin>mark.tailor</statusUserLogin>
+</OrderStatus>
 
 <OrderItem>
     <changeByUserLoginId>mark.tailor</changeByUserLoginId>
@@ -288,6 +312,55 @@
     <statusId>PAYMENT_AUTHORIZED</statusId>
     <swipedFlag>N</swipedFlag>
 </OrderPaymentPreference>
+
+</entity-engine-xml>
+```
+Order Approved:
+```xml
+<entity-engine-xml>
+
+<OrderHeader>
+    <orderId>HWMDEMO1000</orderId>
+    <statusId>ORDER_APPROVED</statusId>
+</OrderHeader>
+
+<OrderStatus> 
+    <orderId>HWMDEMO1000</orderId>
+    <orderStatusId>HWMDEMO1000S1</orderStatusId>
+    <statusId>ORDER_APPROVED</statusId>
+    <statusDateTime>2024-02-01 15:32:29.564<statusDateTime>
+    <statusUserLogin>mark.tailor</statusUserLogin>
+</OrderStatus>
+
+<OrderItem>
+    <orderId>HWMDEMO1000</orderId>
+    <orderItemSeqId>0002</orderItemSeqId>
+    <statusId>ITEM_APPROVED</statusId>
+</OrderItem>
+
+<OrderStatus> 
+    <orderId>HWMDEMO1000</orderId>
+    <orderItemSeqId>0001</orderItemSeqId>
+    <orderStatusId>HWMDEMO1000S1I1</orderStatusId>
+    <statusId>ORDER_APPROVED</statusId>
+    <statusDateTime>2024-02-01 15:32:29.564<statusDateTime>
+    <statusUserLogin>mark.tailor</statusUserLogin>
+</OrderStatus>
+
+<OrderItem>
+    <orderId>HWMDEMO1000</orderId>
+    <orderItemSeqId>0001</orderItemSeqId>
+    <statusId>ITEM_APPROVED</statusId>
+</OrderItem>
+
+<OrderStatus> 
+    <orderId>HWMDEMO1000</orderId>
+    <orderItemSeqId>0002</orderItemSeqId>
+    <orderStatusId>HWMDEMO1000S1I2</orderStatusId>
+    <statusId>ORDER_APPROVED</statusId>
+    <statusDateTime>2024-02-01 15:32:29.564<statusDateTime>
+    <statusUserLogin>mark.tailor</statusUserLogin>
+</OrderStatus>
 
 </entity-engine-xml>
 ```
