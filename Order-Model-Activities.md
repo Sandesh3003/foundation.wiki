@@ -595,3 +595,257 @@ Order Cancellation:
 
     shipmentId: HwmDemo1000
 
+### Using XML:
+
+Order Creation:
+```xml
+<OrderHeader createdBy="mark.tailor"
+             currencyUom="USD"
+             entryDate="2024-02-04 00:00:00.0000"
+             grandTotal="60.00"
+             invoicePerShipment="Y"
+             orderDate="2024-02-04 00:00:00.0000"
+             orderId="HWMDEMO1003"
+             orderTypeId="SALES_ORDER"
+             originFacilityId="WebStoreWarehouse"
+             priority="2"
+             productStoreId="9000"
+             remainingSubTotal="60.00"
+             salesChannelEnumId="WEB_SALES_CHANNEL"
+             statusId="ORDER_CREATED"
+             webSiteId="WebStore"/>
+
+<OrderStatus orderId="HWMDEMO1003"
+             orderStatusId="HWMDEMO1003S0"
+             statusId="ORDER_CREATED"
+             statusDateTime="2024-02-04 00:00:00.0000"
+             statusUserLogin="mark.tailor"/>
+
+<OrderItem changeByUserLoginId="mark.tailor"
+           isModifiedPrice="N"
+           isPromo="N"
+           itemDescription="Tanjiro Oversize Tee"
+           orderId="HWMDEMO1003"
+           orderItemSeqId="00001"
+           orderItemTypeId="PRODUCT_ORDER_ITEM"
+           prodCatalogId="ANIME01"
+           productId="TANJ01"
+           quantity="1.000000"
+           selectedAmount="0.000000"
+           statusId="ITEM_CREATED"
+           unitListPrice="0.000"
+           unitPrice="30.000"/>
+
+<OrderStatus orderId="HWMDEMO1003"
+             orderItemSeqId ="00001"
+             orderStatusId="HWMDEMO1003S0I1"
+             statusId="ITEM_CREATED"
+             statusDateTime="2024-02-04 00:00:00.0000"
+             statusUserLogin="mark.tailor"/>
+
+<OrderItem changeByUserLoginId="mark.tailor"
+           isModifiedPrice="N"
+           isPromo="N"
+           itemDescription="Kokushibo Oversize Tee"
+           orderId="HWMDEMO1003"
+           orderItemSeqId="00002"
+           orderItemTypeId="PRODUCT_ORDER_ITEM"
+           prodCatalogId="ANIME01"
+           productId="KOKO01"
+           quantity="1.000000"
+           selectedAmount="0.000000"
+           statusId="ITEM_CREATED"
+           unitListPrice="0.000"
+           unitPrice="30.000"/>
+
+<OrderStatus orderId="HWMDEMO1003"
+             orderItemSeqId ="00002"
+             orderStatusId="HWMDEMO1003S0I2"
+             statusId="ITEM_CREATED"
+             statusDateTime="2024-02-04 00:00:00.0000"
+             statusUserLogin="mark.tailor"/>
+
+<OrderRole orderId="HWMDEMO1003"
+           partyId="10000"
+           roleTypeId="PLACING_CUSTOMER"/>
+
+<OrderRole orderId="HWMDEMO1003"
+           partyId="10000"
+           roleTypeId="BILL_TO_CUSTOMER"/>
+
+<ContactMech contactMechId="10035" 
+             contactMechTypeId="POSTAL_ADDRESS"/>
+
+<PostalAddress address1="HotWax Media Inc." 
+               address2="307 W 200 S Suite 4003"
+               city="Salt Lake City" 
+               contactMechId="10035" 
+               countryGeoId="USA" 
+               postalCode="84101" 
+               stateProvinceGeoId="UT"/>
+
+<OrderItemShipGroup carrierPartyId="UPS"
+                   carrierRoleTypeId="CARRIER"
+                   contactMechId="10035"
+                   isGift="N"
+                   maySplit="N"
+                   orderId="HWMDEMO1003"
+                   shipGroupSeqId="00001"
+                   shipmentMethodTypeId="GROUND"/>
+
+<OrderItemShipGroup carrierPartyId="UPS"
+                   carrierRoleTypeId="CARRIER"
+                   contactMechId="10035"
+                   isGift="N"
+                   maySplit="N"
+                   orderId="HWMDEMO1003"
+                   shipGroupSeqId="00002"
+                   shipmentMethodTypeId="GROUND"/>
+
+<OrderContactMech contactMechId="10035"
+                 contactMechPurposeTypeId="SHIPPING_LOCATION"
+                 orderId="HWMDEMO1003"/>
+
+<OrderContactMech contactMechId="10032"
+                 contactMechPurposeTypeId="ORDER_EMAIL"
+                 orderId="HWMDEMO1003"/>
+
+<ContactMech contactMechId="10036"
+             contactMechTypeId="TELECOM_NUMBER"/>
+
+<TelecomNumber areaCode="877" 
+               contactMechId="10036" 
+               contactNumber="4052667" 
+               countryCode="1"/>
+
+<OrderContactMech contactMechId="10036"
+                 contactMechPurposeTypeId="PHONE_SHIPPING"
+                 orderId="HWMDEMO1003"/>
+
+<OrderContactMech contactMechId="10035"
+                 contactMechPurposeTypeId="BILLING_LOCATION"
+                 orderId="HWMDEMO1003"/>
+
+<OrderContactMech contactMechId="10036"
+                 contactMechPurposeTypeId="PHONE_BILLING"
+                 orderId="HWMDEMO1003"/>
+
+<OrderPaymentPreference createdByUserLogin="mark.tailor"
+                         maxAmount="60.00"
+                         orderId="HWMDEMO1003"
+                         orderPaymentPreferenceId="1000"
+                         overflowFlag="N"
+                         paymentMethodId="AMEX_01"
+                         paymentMethodTypeId="CREDIT_CARD"
+                         presentFlag="N"
+                         processAttempt="1"
+                         statusId="PAYMENT_RECIEVED"
+                         swipedFlag="N"/>
+```
+
+Order Approved:
+```xml
+<OrderItem orderId="HWMDEMO1003"
+           orderItemSeqId="00001"
+           statusId="ITEM_APPROVED"/>
+
+<OrderStatus orderId="HWMDEMO1003"
+             orderItemSeqId ="00001"
+             orderStatusId="HWMDEMO1003S1I2"
+             statusId="ITEM_APPROVED"
+             statusDateTime="2024-02-04 00:00:00.0000"
+             statusUserLogin="mark.tailor"/>
+
+<OrderItem orderId="HWMDEMO1003"
+           orderItemSeqId="00001"
+           statusId="ITEM_APPROVED"/>
+
+<OrderStatus orderId="HWMDEMO1003"
+             orderItemSeqId ="00002"
+             orderStatusId="HWMDEMO1003S1I2"
+             statusId="ITEM_APPROVED"
+             statusDateTime="2024-02-04 00:00:00.0000"
+             statusUserLogin="mark.tailor"/>
+
+<OrderHeader orderId ="HWMDEMO1003"
+             statusId="ORDER_APPROVED"/>
+
+<OrderStatus orderId="HWMDEMO1003"
+             orderStatusId="HWMDEMO1003S1"
+             statusId="ORDER_APPROVED"
+             statusDateTime="2024-02-04 00:00:00.0000"
+             statusUserLogin="mark.tailor"/>
+```
+
+Order Brokered and Shipment Created:
+```xml
+<OrderItemShipGroupAssoc orderId="HWMDEMO1003" 
+                         orderItemSeqId="00001" 
+                         quantity="1.000000" 
+                         shipGroupSeqId="00001"/>
+
+<OrderItemShipGroupAssoc orderId="HWMDEMO1003" 
+                         orderItemSeqId="00002" 
+                         quantity="1.000000" 
+                         shipGroupSeqId="00001"/> 
+
+<Shipment destinationContactMechId="10035" 
+          destinationTelecomNumberId="10036" 
+          originContactMechId="9200" 
+          originFacilityId="WebStoreWarehouse" 
+          originTelecomNumberId="9201" 
+          partyIdTo="10000" 
+          primaryOrderId="HWMDEMO1003" 
+          primaryShipGroupSeqId="00001" 
+          shipmentId="HwmDemo1003" 
+          shipmentTypeId="SALES_SHIPMENT" 
+          statusId="SHIPMENT_INPUT"/> 
+
+<ShipmentStatus statusId="SHIPMENT_INPUT"
+                shipmentId="HwmDemo1003"
+                statusDate="2024-02-04"
+                changeByUserLoginId="mark.tailor"/>
+
+```
+Order Completed:
+
+```XML
+<Shipment shipmentId="HwmDemo1003"
+          statusId="SHIPMENT_SHIPPED"/>
+
+<ShipmentStatus statusId="SHIPMENT_SHIPPED"
+                shipmentId="HwmDemo1003"
+                statusDate="2024-02-05"
+                changeByUserLoginId="mark.tailor"/>
+
+<OrderItem orderId="HWMDEMO1003"
+           orderItemSeqId="00001"
+           statusId="ITEM_COMPLETED"/>
+
+<OrderStatus orderId="HWMDEMO1003"
+             orderItemSeqId ="00001"
+             orderStatusId="HWMDEMO1003S1I2"
+             statusId="ITEM_COMPLETED"
+             statusDateTime="2024-02-04 00:00:00.0000"
+             statusUserLogin="mark.tailor"/>
+
+<OrderItem orderId="HWMDEMO1003"
+           orderItemSeqId="00001"
+           statusId="ITEM_COMPLETED"/>
+
+<OrderStatus orderId="HWMDEMO1003"
+             orderItemSeqId ="00002"
+             orderStatusId="HWMDEMO1003S1I2"
+             statusId="ITEM_COMPLETED"
+             statusDateTime="2024-02-04 00:00:00.0000"
+             statusUserLogin="mark.tailor"/>
+
+<OrderHeader orderId ="HWMDEMO1003"
+             statusId="ORDER_COMPLETED"/>
+
+<OrderStatus orderId="HWMDEMO1003"
+             orderStatusId="HWMDEMO1003S1"
+             statusId="ORDER_COMPLETED"
+             statusDateTime="2024-02-04 00:00:00.0000"
+             statusUserLogin="mark.tailor"/>
+```
