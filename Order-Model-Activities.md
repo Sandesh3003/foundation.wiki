@@ -321,6 +321,124 @@
     Zip: 84101
     Phone: 877.736.4080
 
+### Using XML:
+Order Creation:
+
+```xml
+<OrderHeader createdBy="mark.tailor"
+             currencyUom="USD"
+             entryDate="2024-02-04 00:00:00.0000"
+             grandTotal="60.00"
+             invoicePerShipment="Y"
+             orderDate="2024-02-04 00:00:00.0000"
+             orderId="HWMDEMO1002"
+             orderTypeId="SALES_ORDER"
+             originFacilityId="WebStoreWarehouse"
+             priority="2"
+             productStoreId="9000"
+             remainingSubTotal="60.00"
+             salesChannelEnumId="WEB_SALES_CHANNEL"
+             statusId="ORDER_CREATED"
+             visitId="11125"
+             webSiteId="WebStore"/>
+
+<OrderStatus orderId="HWMDEMO1002"
+             orderStatusId="HWMDEMO1002S0"
+             statusId="ORDER_CREATED"
+             statusDateTime="2024-02-04 00:00:00.0000"
+             statusUserLogin="mark.tailor"/>
+
+<OrderItem changeByUserLoginId="mark.tailor"
+           isModifiedPrice="N"
+           isPromo="N"
+           itemDescription="Tanjiro Oversize Tee"
+           orderId="HWMDEMO1002"
+           orderItemSeqId="00001"
+           orderItemTypeId="PRODUCT_ORDER_ITEM"
+           prodCatalogId="ANIME01"
+           productId="TANJ01"
+           quantity="1.000000"
+           selectedAmount="0.000000"
+           statusId="ITEM_CREATED"
+           unitListPrice="0.000"
+           unitPrice="30.000"/>
+
+<OrderItem changeByUserLoginId="mark.tailor"
+           isModifiedPrice="N"
+           isPromo="N"
+           itemDescription="Kokushibo Oversize Tee"
+           orderId="HWMDEMO1002"
+           orderItemSeqId="00002"
+           orderItemTypeId="PRODUCT_ORDER_ITEM"
+           prodCatalogId="ANIME01"
+           productId="KOKO01"
+           quantity="1.000000"
+           selectedAmount="0.000000"
+           statusId="ITEM_CREATED"
+           unitListPrice="0.000"
+           unitPrice="30.000"/>
+
+<OrderRole orderId="HWMDEMO1002"
+           partyId="10000"
+           roleTypeId="BILL_TO_CUSTOMER"/>
+
+<OrderItemShipGroup carrierPartyId="FEDEX"
+                   carrierRoleTypeId="CARRIER"
+                   contactMechId="10034"
+                   isGift="N"
+                   maySplit="N"
+                   orderId="HWMDEMO1002"
+                   shipGroupSeqId="00001"
+                   shipmentMethodTypeId="GROUND"/>
+
+<OrderContactMech contactMechId="10034"
+                 contactMechPurposeTypeId="SHIPPING_LOCATION"
+                 orderId="HWMDEMO1002"/>
+
+<OrderContactMech contactMechId="10032"
+                 contactMechPurposeTypeId="ORDER_EMAIL"
+                 orderId="HWMDEMO1002"/>
+
+<OrderContactMech contactMechId="10031"
+                 contactMechPurposeTypeId="PHONE_SHIPPING"
+                 orderId="HWMDEMO1002"/>
+
+<OrderContactMech contactMechId="10034"
+                 contactMechPurposeTypeId="BILLING_LOCATION"
+                 orderId="HWMDEMO1002"/>
+
+<OrderContactMech contactMechId="10031"
+                 contactMechPurposeTypeId="PHONE_BILLING"
+                 orderId="HWMDEMO1002"/>
+
+<OrderPaymentPreference createdByUserLogin="mark.tailor"
+                         maxAmount="60.00"
+                         orderId="HWMDEMO1002"
+                         orderPaymentPreferenceId="10001"
+                         overflowFlag="N"
+                         paymentMethodId="10001"
+                         paymentMethodTypeId="EXT_COD"
+                         presentFlag="N"
+                         processAttempt="1"
+                         statusId="PAYMENT_NOT_RECEIVED"
+                         swipedFlag="N"/>
+```
+Order Cancellation:
+
+```XML
+<OrderHeader orderId="HWMDEMO1002"
+             statusId="ORDER_CANCELLED"/>
+
+<OrderStatus orderId="HWMDEMO1002"
+             orderStatusId="HWMDEMO1002S1"
+             statusId="ORDER_CANCELLED"
+             statusDateTime="2024-02-05 00:00:00.0000"
+             statusUserLogin="mark.tailor"/> 
+```
+### Results:
+
+![image](https://github.com/Sandesh3003/foundation/assets/77960808/6ee4ece2-a3e3-4f4e-a117-8a8d2e6f0bf0)
+
 ## Activity 4
 
     Order Id: HWMDEMO1001
