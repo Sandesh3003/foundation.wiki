@@ -71,6 +71,24 @@
     <unitPrice>30.000</unitPrice>
 </OrderItem>
 
+<OrderStatus> 
+    <orderId>HWMDEMO1001</orderId>
+    <orderItemSeqId>0001</orderItemSeqId>
+    <orderStatusId>HWMDEMO1001S0I1</orderStatusId>
+    <statusId>ITEM_CREATED</statusId>
+    <statusDateTime>2024-02-01 15:32:29.564<statusDateTime>
+    <statusUserLogin>mark.tailor</statusUserLogin>
+</OrderStatus>
+
+<OrderStatus> 
+    <orderId>HWMDEMO1001</orderId>
+    <orderItemSeqId>0002</orderItemSeqId>
+    <orderStatusId>HWMDEMO1001S0I2</orderStatusId>
+    <statusId>ITEM_CREATED</statusId>
+    <statusDateTime>2024-02-01 15:32:29.564<statusDateTime>
+    <statusUserLogin>mark.tailor</statusUserLogin>
+</OrderStatus>
+
 <OrderItem>
     <changeByUserLoginId>mark.tailor</changeByUserLoginId>
     <isModifiedPrice>N</isModifiedPrice>
@@ -235,6 +253,15 @@ Order Creation:
     <unitPrice>30.000</unitPrice>
 </OrderItem>
 
+<OrderStatus> 
+    <orderId>HWMDEMO1000</orderId>
+    <orderItemSeqId>0001</orderItemSeqId>
+    <orderStatusId>HWMDEMO1000S0I1</orderStatusId>
+    <statusId>ITEM_CREATED</statusId>
+    <statusDateTime>2024-02-01 15:32:29.564<statusDateTime>
+    <statusUserLogin>mark.tailor</statusUserLogin>
+</OrderStatus>
+
 <OrderItem>
     <changeByUserLoginId>mark.tailor</changeByUserLoginId>
     <isModifiedPrice>N</isModifiedPrice>
@@ -251,6 +278,15 @@ Order Creation:
     <unitListPrice>0.000</unitListPrice>
     <unitPrice>30.000</unitPrice>
 </OrderItem>
+
+<OrderStatus> 
+    <orderId>HWMDEMO1000</orderId>
+    <orderItemSeqId>0002</orderItemSeqId>
+    <orderStatusId>HWMDEMO1000S0I2</orderStatusId>
+    <statusId>ITEM_CREATED</statusId>
+    <statusDateTime>2024-02-01 15:32:29.564<statusDateTime>
+    <statusUserLogin>mark.tailor</statusUserLogin>
+</OrderStatus>
 
 <OrderRole>
     <orderId>HWMDEMO1000</orderId>
@@ -436,6 +472,13 @@ Order Creation:
            unitListPrice="0.000"
            unitPrice="30.000"/>
 
+<OrderStatus orderId="HWMDEMO1002"
+             orderItemSeqId ="0001"
+             orderStatusId="HWMDEMO1002S0I1"
+             statusId="ORDER_CREATED"
+             statusDateTime="2024-02-04 00:00:00.0000"
+             statusUserLogin="mark.tailor"/>
+
 <OrderItem changeByUserLoginId="mark.tailor"
            isModifiedPrice="N"
            isPromo="N"
@@ -450,6 +493,17 @@ Order Creation:
            statusId="ITEM_CREATED"
            unitListPrice="0.000"
            unitPrice="30.000"/>
+
+<OrderStatus orderId="HWMDEMO1002"
+             orderItemSeqId ="0002"
+             orderStatusId="HWMDEMO1002S0I2"
+             statusId="ORDER_CREATED"
+             statusDateTime="2024-02-04 00:00:00.0000"
+             statusUserLogin="mark.tailor"/>
+
+<OrderRole orderId="HWMDEMO1002"
+           partyId="10000"
+           roleTypeId="PLACING_CUSTOMER"/>
 
 <OrderRole orderId="HWMDEMO1002"
            partyId="10000"
