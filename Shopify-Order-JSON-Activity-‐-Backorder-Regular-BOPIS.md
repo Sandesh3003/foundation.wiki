@@ -1,3 +1,4 @@
+# Backorder + Regular BOPIS order JSON
 ```json
 {
   "order": {
@@ -404,3 +405,20 @@
   }
 }
 ```
+# Brief about the JSON Data :
+
+This JSON data about order represents a BOPIS order with two order items representing :
+1. Backorder order
+2. Regular BOPIS
+
+This JSON provides various information related to order: 
+* Customer Details
+* Products ordered
+* Order adjustments (Discount and Taxes)
+* Payment Method
+* Shipment Details
+* Vendor Details
+* Price Details
+
+# Mapping JSON Data
+![image](https://github.com/Sandesh3003/foundation/assets/77960808/93753038-5903-4c0f-9736-803cb4424379)
