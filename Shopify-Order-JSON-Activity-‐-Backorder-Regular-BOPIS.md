@@ -420,5 +420,367 @@ This JSON provides various information related to order:
 * Vendor Details
 * Price Details
 
-# Mapping JSON Data
+# Mapping JSON Data:
+Let's understand and map this JSON data with this graph:
 ![image](https://github.com/Sandesh3003/foundation/assets/77960808/93753038-5903-4c0f-9736-803cb4424379)
+
+```xml
+<!-- Creating Party -->
+<Party partyId="CSTMR1000"
+       partyTypeId="PERSON"
+       externalId="7133450502397" 
+       statusId="PARTY_DISABLED"
+       createdDate="2024-01-19 04:06:05.000"
+       preferredCurrencyUomId="USD"
+/>
+<Person partyId="CSTMR1000"
+        firstName="Muskan"
+        lastName="Pahwa"
+        createdDate="2024-01-19 04:06:05.000"
+
+/>
+
+<!-- Creating contact mechanisms for the created party -->
+
+<ContactMech contactMechId="CSCTM1000A"
+             contactMechTypeId="EMAIL_ADDRESS"
+             parentTypeId="ELECTRONIC_ADDRESS"
+             infoString="customer@example.com"
+/>
+
+<ContactMech contactMechId="CSCTM1000B"
+             contactMechTypeId="POSTAL_ADDRESS"
+/>
+
+<PostalAddress contactMechId="CSCTM1000B"
+               toName="Muskan Pahwa"
+               address1="123 NY-59"
+               city="Nanuet"
+               postalCode="10954"
+               stateProvinceGeoId="NY"
+               countryGeoId="US"
+               latitude="41.0944461"
+               longitude="-74.0058562"
+/>
+
+<PartyContactMech partyId="CSTMR1000"
+                  contactMechId="CSCTM1000A"
+                  roleTypeId="CUSTOMER"
+                  fromDate="2024-01-19 04:06:05.000"
+/>
+
+<PartyContactMech partyId="CSTMR1000"
+                  contactMechId="CSCTM1000B"
+                  roleTypeId="CUSTOMER"
+                  fromDate="2024-01-19 04:06:05.000"
+/>
+
+<PartyContactMechPurpose partyId="CSTMR1000"
+                        contactMechId="CSTR1000B"
+                        contactMechPurposeTypeId="PRIMARY_LOCATION"
+                        fromDate="2024-01-19 04:06:05.000"
+/>
+
+<PartyContactMechPurpose partyId="CSTMR1000"
+                        contactMechId="CSTR1000B"
+                        contactMechPurposeTypeId="BILLING_LOCATION"
+                        fromDate="2024-01-19 04:06:05.000"
+/>
+
+<PartyContactMechPurpose partyId="CSTMR1000"
+                        contactMechId="CSTR1000B"
+                        contactMechPurposeTypeId="SHIPPING_LOCATION"
+                        fromDate="2024-01-19 04:06:05.000"
+/>
+
+<!-- Creating Product -->
+<!-- Main Product 1 -->
+<Product productId="DMP1000"
+         productName="Inter Miami Messi Away Jersey"
+         productTypeId="FINISHED_GOOD"
+         isVirtual="Y"
+         taxable="Y"
+         weightUomId="WT_g"
+         productWeight="50.00"
+         createdByUserLogin="admin"
+         primaryProductCategoryId="DS01"
+
+/>
+<ProductPrice productId="DMP1000"
+              productPriceTypeId="LIST_PRICE"
+              productPricePurposeId="PURCHASE"
+              currencyUomId="USD"
+              price="50.00"
+              createdByUserLogin="admin"
+/>
+ 
+<!-- Variant Product of main product 1 -->
+<Product productId="DMP1000A"
+         productName="Inter Miami Messi Away Jersey"
+         productTypeId="FINISHED_GOOD"
+         isVariant="Y"
+         taxable="Y"
+         weightUomId="WT_g"
+         productWeight="50.00"
+         createdByUserLogin="admin"
+         primaryProductCategoryId="DS01"
+/>
+
+<ProductPrice productId="DMP1000A"
+              productPriceTypeId="LIST_PRICE"
+              productPricePurposeId="PURCHASE"
+              currencyUomId="USD"
+              price="50.00"
+              createdByUserLogin="admin"
+/>
+
+<ProductAssoc productId="DMP1000"
+              productIdTo="DMP1000A"
+              productAssocTypeId="PRODUCT_VARIANT"
+              fromDate="2024-01-19 04:06:05.000"
+/>
+
+<GoodIdentificationType goodIdentificationTypeId="SHOPIFY_PROD_ID" 
+                        hasTable="N"
+                        description="Shopify Product ID"
+/>
+<GoodIdentificationType goodIdentificationTypeId="SHOPIFY_PROD_SKU" 
+                        hasTable="N"
+                        description="Shopify Product SKU"
+/>
+<GoodIdentification goodIdentificationTypeId="SHOPIFY_PROD_ID"
+                    productId="DMP1000"
+                    idValue=" 8279602168061"
+/>
+<GoodIdentification goodIdentificationTypeId="SHOPIFY_PROD_ID"
+                    productId="DMP1000A"
+                    idValue="123456789"
+/>
+<GoodIdentification goodIdentificationTypeId="SHOPIFY_PROD_SKU"
+                    productId="DMP1000"
+                    idValue="WH09-XS-Green"
+/>
+
+<!-- Main Product 2-->
+<Product productId="DMP1001"
+         productName="Ariel Roll Sleeve Sweatshirt"
+         productTypeId="FINISHED_GOOD"
+         isVirtual="Y"
+         virtualVariantMethodEnum="VV_VARIANTTREE"
+         taxable="Y"
+         weightUomId="WT_g"
+         productWeight="300.00"
+         createdByUserLogin="admin"
+         primaryProductCategoryId="DS01"
+
+/>
+<ProductPrice productId="DMP1001"
+              productPriceTypeId="LIST_PRICE"
+              productPricePurposeId="PURCHASE"
+              currencyUomId="USD"
+              price="39.00"
+              createdByUserLogin="admin"
+/>
+<ProductFeatureAppl productFeatureApplTypeId="SELECTABLE_FEATURE" 
+                    productFeatureId="10000"
+                    productId="DMP1001"
+/>
+<ProductFeatureAppl productFeatureApplTypeId="SELECTABLE_FEATURE" 
+                    productFeatureId="10010"
+                    productId="DMP1001"
+/>
+
+<!-- Product Variants of main product 2-->
+<Product productId="DMP1001A"
+         productName="Ariel Roll Sleeve Sweatshirt - XS/Green"
+         productTypeId="FINISHED_GOOD"
+         isVariant="Y"
+         taxable="Y"
+         weightUomId="WT_g"
+         productWeight="300.00"
+         createdByUserLogin="admin"
+         primaryProductCategoryId="DS01"
+
+/>
+
+<ProductPrice productId="DMP1001"
+              productPriceTypeId="LIST_PRICE"
+              productPricePurposeId="PURCHASE"
+              currencyUomId="USD"
+              price="39.00"
+              createdByUserLogin="admin"
+/>
+
+<ProductFeatureAppl productFeatureApplTypeId="STANDARD_FEATURE"
+                    productFeatureId="10000"
+                    productId="DMP1001A"
+/>
+<ProductFeatureAppl productFeatureApplTypeId="STANDARD_FEATURE"
+                    productFeatureId="10010"
+                    productId="DMP1001A"
+/>
+
+<ProductAssoc productId="DMP1001"
+              productIdTo="DMP1001A"
+              productAssocTypeId="PRODUCT_VARIANT"
+              fromDate="2024-01-19 04:06:05.000"
+/>
+<GoodIdentification goodIdentificationTypeId="SHOPIFY_PROD_ID"
+                    productId="DMP1001"
+                    idValue="8074458366205"
+/>
+<GoodIdentification goodIdentificationTypeId="SHOPIFY_PROD_ID"
+                    productId="DMP1001A"
+                    idValue="43899530313981"
+/>
+<GoodIdentification goodIdentificationTypeId="SHOPIFY_PROD_SKU"
+                    productId="DMP1001A"
+                    idValue="WH09-XS-Green"
+/>
+
+<!-- Creating facility for backorder parking -->
+<FacilityType facilityTypeId="VIRTUAL_FACILITY"/>
+
+<FacilityType facilityTypeId="BACKORDER" 
+              parentTypeId="VIRTUAL_FACILITY"
+/>
+
+<Facility facilityId="BAhttps://github.com/Sandesh3003/moqui-tutorial/tree/main/service/tutorial/orderCKORDER_PARKING"
+          facilityTypeId="BACKORDER"
+          facilityName="Backorder Parking"
+          description="Backorder Parking"
+/>
+
+<!-- Adjusting facility for BOPIS Products -->
+<ProductFacility productId="DMP1000A"
+                 facilityId="MyRetailStore"
+                 minimumStock="2.00"
+                 reorderQuantity="10.0000"
+                 allowBopis="Y"
+                 allowPickup="Y"
+/>
+<!-- Creating Shipment method Store pickup -->
+<ShipmentMethodType shipmentMethodTypeId="STOREPICKUP"
+                    description="Store Pickup"
+/>
+
+<!-- Ordering -->
+<OrderHeader createdBy="customer@example.com"
+             currencyUom="USD"
+             entryDate="2024-02-13 00:25:12.0000"
+             grandTotal="89.00"
+             invoicePerShipment="Y"
+             orderDate="2024-02-13 00:25:07.0000"
+             orderId="HWCDEMO2017"
+             orderName="#2017"
+             externalId="5525047083261"
+             orderTypeId="SALES_ORDER"
+             originFacilityId="MyRetailStore"
+             priority="2"
+             productStoreId="9100"
+             remainingSubTotal="0.00"
+             salesChannelEnumId="WEB_SALES_CHANNEL"
+             statusId="ORDER_CREATED"
+             webSiteId="WebStore"
+/>
+<OrderStatus orderId="HWCDEMO2017"
+             orderStatusId="HWCDEMO2017S0"
+             statusId="ORDER_CREATED"
+             statusDateTime="2024-02-13 00:25:12.0000"
+             statusUserLogin="customer@example.com"
+/>
+<OrderRole orderId="HMCDEMO2017"
+           partyId="CSTMR1000"
+           roleTypeId="PLACING_CUSTOMER"/>
+
+<OrderRole orderId="HMCDEMO2017"
+           partyId="CSTMR1000"
+           roleTypeId="BILL_TO_CUSTOMER"/>
+
+<OrderContactMech orderId="HMCDEMO2017"
+                  contactMechPurposeTypeId="BILLING_LOCATION"
+                  contactMechId="CSCTM1000B"
+/>
+
+<OrderContactMech orderId="HMCDEMO2017"
+                  contactMechPurposeTypeId="SHIPPING_LOCATION"
+                  contactMechId="CSCTM1000B"
+/>
+
+<OrderContactMech orderId="HMCDEMO2017"
+                  contactMechPurposeTypeId="ORDER_EMAIL"
+                  contactMechId="CSCTM1000A"
+/>
+
+<OrderItem changeByUserLoginId="customer@example.com"
+           isModifiedPrice="N"
+           isPromo="N"
+           itemDescription="Inter Miami Messi Away Jersey"
+           orderId="HWCDEMO2017"
+           orderItemSeqId="00001"
+           externalId="13666994159869"
+           orderItemTypeId="PRODUCT_ORDER_ITEM"
+           prodCatalogId="ANIME01"
+           productCategoryId="DS01"
+           productId="DMP1000A"
+           quantity="1.000000"
+           selectedAmount="0.000000"
+           statusId="ITEM_CREATED"
+           unitListPrice="50.000"
+           unitPrice="50.000"
+/>
+
+<OrderStatus orderId="HWCDEMO2017"
+             orderItemSeqId ="00001"
+             orderStatusId="HWCDEMO2017S0I0"
+             statusId="ITEM_CREATED"
+             statusDateTime="2024-02-13 00:25:12.0000"
+             statusUserLogin="customer@example.com"
+/>
+
+<OrderItem changeByUserLoginId="customer@example.com"
+           isModifiedPrice="N"
+           isPromo="N"
+           itemDescription="Ariel Roll Sleeve Sweatshirt - XS / Green"
+           orderId="HWCDEMO2017"
+           orderItemSeqId="00002"
+           externalId="13666994192637"
+           orderItemTypeId="PRODUCT_ORDER_ITEM"
+           prodCatalogId="ANIME01"
+           productCategoryId="DS01"
+           productId="DMP1000B"
+           quantity="1.000000"
+           selectedAmount="0.000000"
+           statusId="ITEM_CREATED"
+           unitListPrice="39.000"
+           unitPrice="39.000"
+/>
+
+<OrderStatus orderId="HWCDEMO2017"
+             orderItemSeqId ="00002"
+             orderStatusId="HWCDEMO2017S0I0"
+             statusId="ITEM_CREATED"
+             statusDateTime="2024-02-13 00:25:12.0000"
+             statusUserLogin="customer@example.com"
+/>
+
+<OrderItemAttribute orderId="HWCDEMO2017"
+                    orderItemSeqId="00002"
+                    attrName="NOTE"
+                    attrValue="BACK_ORDER"
+/>
+
+<OrderItemAttribute orderId="HWCDEMO2017"
+                    orderItemSeqId="00002"
+                    attrName="PROMISE_DATE"
+                    attrValue="Usually ships in 2-3 weeks"
+/>
+
+<OrderItemShipGroup shipmentMethodTypeId="STOREPICKUP"
+                    carrierPartyId="_NA_"
+                    facilityId="BACKORDER_PARKING"
+                    orderId="HWMCDEMO2017"
+                    shipGroupSeqId="00001"
+                    shipmentMethodTypeId="STOREPICKUP"
+/>
+```
