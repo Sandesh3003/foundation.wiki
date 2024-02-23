@@ -424,6 +424,7 @@ This JSON provides various information related to order:
 Let's understand and map this JSON data with this graph:
 ![image](https://github.com/Sandesh3003/foundation/assets/77960808/93753038-5903-4c0f-9736-803cb4424379)
 
+## XML Mapping
 ```xml
 <!-- Creating Party -->
 <Party partyId="CSTMR1000"
