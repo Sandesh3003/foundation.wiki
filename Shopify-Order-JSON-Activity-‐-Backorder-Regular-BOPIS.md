@@ -425,8 +425,10 @@ Let's understand and map this JSON data with this graph:
 ![image](https://github.com/Sandesh3003/foundation/assets/77960808/93753038-5903-4c0f-9736-803cb4424379)
 
 ## XML Mapping
-```xml
-<!-- Creating Party -->
+
+### Creating Party 
+
+```XML
 <Party partyId="CSTMR1000"
        partyTypeId="PERSON"
        externalId="7133450502397" 
@@ -440,9 +442,10 @@ Let's understand and map this JSON data with this graph:
         createdDate="2024-01-19 04:06:05.000"
 
 />
+```
+### Creating contact mechanisms for the created party -->
 
-<!-- Creating contact mechanisms for the created party -->
-
+```XML
 <ContactMech contactMechId="CSCTM1000A"
              contactMechTypeId="EMAIL_ADDRESS"
              parentTypeId="ELECTRONIC_ADDRESS"
@@ -493,8 +496,10 @@ Let's understand and map this JSON data with this graph:
                         contactMechPurposeTypeId="SHIPPING_LOCATION"
                         fromDate="2024-01-19 04:06:05.000"
 />
+```
+### Creating Product 
 
-<!-- Creating Product -->
+```XML
 <!-- Main Product 1 -->
 <Product productId="DMP1000"
          productName="Inter Miami Messi Away Jersey"
@@ -535,11 +540,15 @@ Let's understand and map this JSON data with this graph:
               createdByUserLogin="admin"
 />
 
+<!-- Associating Main Product with its variant  -->
+
 <ProductAssoc productId="DMP1000"
               productIdTo="DMP1000A"
               productAssocTypeId="PRODUCT_VARIANT"
               fromDate="2024-01-19 04:06:05.000"
 />
+
+<!-- Product Identification -->
 
 <GoodIdentificationType goodIdentificationTypeId="SHOPIFY_PROD_ID" 
                         hasTable="N"
@@ -621,6 +630,8 @@ Let's understand and map this JSON data with this graph:
                     productId="DMP1001A"
 />
 
+<!--  Association of virtual product with its variant product -->
+
 <ProductAssoc productId="DMP1001"
               productIdTo="DMP1001A"
               productAssocTypeId="PRODUCT_VARIANT"
@@ -638,15 +649,18 @@ Let's understand and map this JSON data with this graph:
                     productId="DMP1001A"
                     idValue="WH09-XS-Green"
 />
+```
 
-<!-- Creating facility for backorder parking -->
+### Creating facility for backorder parking
+
+```xml
 <FacilityType facilityTypeId="VIRTUAL_FACILITY"/>
 
 <FacilityType facilityTypeId="BACKORDER" 
               parentTypeId="VIRTUAL_FACILITY"
 />
 
-<Facility facilityId="BAhttps://github.com/Sandesh3003/moqui-tutorial/tree/main/service/tutorial/orderCKORDER_PARKING"
+<Facility facilityId="BACKORDER_PARKING"
           facilityTypeId="BACKORDER"
           facilityName="Backorder Parking"
           description="Backorder Parking"
@@ -660,12 +674,17 @@ Let's understand and map this JSON data with this graph:
                  allowBopis="Y"
                  allowPickup="Y"
 />
-<!-- Creating Shipment method Store pickup -->
+```
+### Creating Shipment method Store pickup
+
+```xml
 <ShipmentMethodType shipmentMethodTypeId="STOREPICKUP"
                     description="Store Pickup"
 />
+```
+### Ordering
 
-<!-- Ordering -->
+```xml
 <OrderHeader createdBy="customer@example.com"
              currencyUom="USD"
              entryDate="2024-02-13 00:25:12.0000"
@@ -765,6 +784,8 @@ Let's understand and map this JSON data with this graph:
              statusUserLogin="customer@example.com"
 />
 
+<!-- Back order tag -->
+
 <OrderItemAttribute orderId="HWCDEMO2017"
                     orderItemSeqId="00002"
                     attrName="NOTE"
@@ -777,11 +798,64 @@ Let's understand and map this JSON data with this graph:
                     attrValue="Usually ships in 2-3 weeks"
 />
 
+<!-- Shipping Lines or ship group -->
 <OrderItemShipGroup shipmentMethodTypeId="STOREPICKUP"
                     carrierPartyId="_NA_"
                     facilityId="BACKORDER_PARKING"
-                    orderId="HWMCDEMO2017"
+                    orderId="HWCDEMO2017"
                     shipGroupSeqId="00001"
                     shipmentMethodTypeId="STOREPICKUP"
+/>
+
+<!-- Order Adjustments details(shipping charges, discount, taxes and additional charges) -->
+ <OrderAdjustment amount="0.000" 
+                  createdByUserLogin="customer@example.com" 
+                  orderAdjustmentId="HWCOA1000" 
+                  orderAdjustmentTypeId="SHIPPING_CHARGES" 
+                  orderId="HWCDEMO2017" 
+                  orderItemSeqId="_NA_" 
+                  shipGroupSeqId="00001"
+/> 
+<OrderAdjustment amount="0.000" 
+                  createdByUserLogin="customer@example.com" 
+                  orderAdjustmentId="HWCOA1001" 
+                  orderAdjustmentTypeId="ADDITIONAL_FEATURE" 
+                  orderId="HWCDEMO2017" 
+                  orderItemSeqId="_NA_" 
+                  shipGroupSeqId="00001"
+/> 
+<OrderAdjustment amount="0.000" 
+                  createdByUserLogin="customer@example.com" 
+                  orderAdjustmentId="HWCOA1002" 
+                  orderAdjustmentTypeId="SALES_TAX" 
+                  orderId="HWCDEMO2017" 
+                  orderItemSeqId="_NA_" 
+                  shipGroupSeqId="00001"
+/> 
+<OrderAdjustment amount="0.000" 
+                  createdByUserLogin="customer@example.com" 
+                  orderAdjustmentId="HWCOA1003" 
+                  orderAdjustmentTypeId="DISCOUNT_ADJUSTMENT" 
+                  orderId="HWCDEMO2017" 
+                  orderItemSeqId="_NA_" 
+                  shipGroupSeqId="00001"
+/> 
+
+<!-- Payment Details -->
+
+<PaymentMethodType paymentMethodTypeId="EXT_SHOPIFY"
+                   description="Shopify Payment"
+/>
+
+<OrderPaymentPreference createdByUserLogin="customer@example.com"
+                         maxAmount="89.00"
+                         orderId="HWCDEMO2017"
+                         orderPaymentPreferenceId="HWCPMT0001"
+                         overflowFlag="N"
+                         paymentMethodTypeId="EXT_SHOPIFY"
+                         presentFlag="N"
+                         processAttempt="1"
+                         statusId="PAYMENT_AUTHORIZED"
+                         swipedFlag="N"
 />
 ```
